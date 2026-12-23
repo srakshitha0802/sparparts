@@ -4,10 +4,6 @@
     "app": {
       "root": ".",
       "framework": "flask"
-    },
-    "portfolio-source-2": {
-      "root": "Downloads/portfolio-source-2",
-      "framework": "vite"
     }
   },
   "rewrites": [
