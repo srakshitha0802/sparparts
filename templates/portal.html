@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartSpare AI Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Color+Emoji&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='smartspare.css') }}">
+<style>
+  body { margin: 0 auto; max-width: 960px; padding: 28px 20px; font-family: 'Inter', 'Noto Color Emoji', sans-serif; background: #f0f9ff; color: #0f172a; }
+  h1, h2 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; color: #0369a1; margin-top: 0; }
+  .portal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding: 16px 22px; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08); }
+  .portal-brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; color: #0284c7; margin: 0; }
+  .login-wrap { max-width: 420px; margin: 48px auto; background: #ffffff; border: 1px solid #bae6fd; border-radius: 20px; padding: 32px; box-shadow: 0 12px 32px rgba(2, 132, 199, 0.1); }
+  .login-wrap h2 { margin-bottom: 6px; font-size: 1.5rem; color: #0f172a; }
+  .login-sub { color: #475569; font-size: 0.92rem; margin-bottom: 20px; }
+  .field-label { display: block; font-size: 0.85rem; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+  section, article { background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; padding: 18px 20px; margin: 16px 0; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.05); }
+  input, select { width: 100%; padding: 11px 14px; margin: 0 0 14px 0; border-radius: 10px; border: 1px solid #bae6fd; background: #f8fafc; color: #0f172a; font-size: 0.95rem; font-family: inherit; }
+  input:focus, select:focus { outline: none; border-color: #0284c7; background: #ffffff; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
+  button { padding: 11px 18px; border-radius: 10px; border: none; background: #0284c7; color: #ffffff; font-weight: 600; font-size: 0.95rem; cursor: pointer; font-family: inherit; transition: background 0.15s ease; }
+  button:hover { background: #0369a1; }
+  .btn-full { width: 100%; }
+  .alert-box { background: #e0f2fe; border: 1px solid #7dd3fc; color: #0369a1; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-weight: 500; }
+  a { color: #0284c7; font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head><body>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+<div class="portal-header"><h1 class="portal-brand"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/><path d="M18 8L26.66 13V23L18 28L9.34 23V13L18 8Z" fill="#ffffff" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/><path d="M18 13V23M13.5 15.5L22.5 20.5M22.5 15.5L13.5 20.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="18" r="2.5" fill="#0284c7"/></svg> SmartSpare AI</h1>{% if me %}<span>{{ me.username }} ({{ me.role }})</span>{% endif %}</div>
+{% if error or message %}<div class="alert-box" role="alert">ℹ️ {{ error or message }}</div>{% endif %}
+{% if view == 'login' %}
+<div class="login-wrap">
+  <h2>🔐 Sign in</h2>
+  <p class="login-sub">Access SmartSpare AI Inventory &amp; Procurement</p>
+  <form method="post">{{ token() }}
+    <label class="field-label">📧 Email</label>
+    <input name="username" type="email" placeholder="admin@smartspare.ai" autocomplete="email" required>
+    <label class="field-label">🔑 Password</label>
+    <input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+    <button class="btn-full">Sign in</button>
+  </form>
+</div>
+{% elif view == 'password' %}
+<h2>Set a new password</h2><form method="post">{{ token() }}<input name="password" type="password" minlength="16" autocomplete="new-password" required><button>Save</button></form>
+{% else %}
+<p>{{ me.username }} ({{ me.role }}) {% if staff %}· <a href="/">Dashboard</a> · <a href="/analytics">Analytics</a>{% endif %}</p>
+<form method="post" action="/logout">{{ token() }}<button>Sign out</button></form>
+<section><h2>Request a spare part</h2><form method="post">{{ token() }}<input type="hidden" name="action" value="request">
+<select name="part">{% for p in parts %}<option>{{ p }}</option>{% endfor %}</select>
+<input name="quantity" type="number" min="1" max="10000" placeholder="Qty" required>
+<select name="urgency"><option>Normal</option><option>High</option><option>Emergency</option></select>
+<input name="reason" placeholder="Reason" maxlength="500" required><button>Submit</button></form></section>
+<h2>{{ 'Approval centre' if staff else 'My requests' }}</h2>
+{% for r in rows %}<article><b>#{{ r.id }} {{ r.part_code }} × {{ r.quantity }}</b> · {{ r.urgency }} · <b>{{ r.status }}</b><br>{{ r.username }}: {{ r.reason }} ({{ r.created_at }})
+{% if r.decided_by %}<br>{{ r.decided_by }} at {{ r.decided_at }}: {{ r.comment }}{% endif %}
+{% if staff and r.next and r.user_id != me.id %}<form method="post">{{ token() }}<input type="hidden" name="action" value="decide"><input type="hidden" name="id" value="{{ r.id }}"><input name="comment" placeholder="Comment">
+{% for s in r.next %}<button name="status" value="{{ s }}">{{ s }}</button>{% endfor %}</form>{% endif %}</article>{% else %}<p>No requests yet.</p>{% endfor %}
+{% if staff %}<section><h2>Accounts</h2><form method="post">{{ token() }}<input type="hidden" name="action" value="create"><input name="username" placeholder="New username" required>
+<select name="role"><option>employee</option>{% if me.role == 'superadmin' %}<option>admin</option>{% endif %}</select><button>Create</button></form>
+{% for x in users %}<form method="post">{{ token() }}{{ x.username }} · {{ x.role }} · {{ 'active' if x.active else 'disabled' }} <input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ x.id }}">{% if x.role != 'superadmin' and (me.role == 'superadmin' or x.role == 'employee') %}<button>{{ 'Disable' if x.active else 'Enable' }}</button>{% endif %}</form>{% endfor %}</section>
+<section><h2>Audit log</h2>{% for a in log %}<div>{{ a.at }} · {{ a.actor }} · {{ a.action }}</div>{% endfor %}</section>{% endif %}
+{% endif %}    <script src="{{ url_for('static', filename='chat_widget.js') }}"></script>
+</body></html>

@@ -1,0 +1,28 @@
+part_code,history_weeks,confidence,forecast_7_days,forecast_30_days,forecast_90_days,method
+BRG-204,52,High,3.59,15.23,45.52,ExtraTrees
+BRG204-A,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+BRG-305,52,High,1.5,6.46,20.21,ExtraTrees
+MTR-101,52,High,0.1,0.55,3.11,ExtraTrees
+MTR-102,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+BLT-B52,52,High,1.84,7.34,24.84,ExtraTrees
+BLT-T10,52,High,2.99,13.23,39.06,ExtraTrees
+BLT-C90,52,High,0.04,0.65,3.27,ExtraTrees
+SNS-PX18,52,High,2.05,8.02,23.57,ExtraTrees
+SNS-TH10,52,High,0.38,1.57,5.48,ExtraTrees
+SNS-PR05,52,High,0.33,2.15,6.74,ExtraTrees
+SNS-LS02,6,Low,2.0,8.57,25.71,Recent Average
+FLT-101,52,High,2.21,9.85,31.13,ExtraTrees
+FLT-202,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+FLT-303,52,High,3.95,15.86,45.1,ExtraTrees
+VLV-SOL2,52,High,1.02,4.13,9.91,ExtraTrees
+VLV-CHK1,52,High,0.38,1.68,5.53,ExtraTrees
+VLV-REL3,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+SEL-35,52,High,4.85,20.21,60.78,ExtraTrees
+CPL-L95,52,High,0.5,1.84,5.56,ExtraTrees
+GRS-EP2,52,High,5.28,22.96,68.47,ExtraTrees
+SEL-PRS9,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+CHN-08B,52,High,0.73,1.91,5.83,ExtraTrees
+HTR-500,52,High,3.78,17.05,47.41,ExtraTrees
+FUS-10A,52,High,4.86,18.97,53.08,ExtraTrees
+FLT101,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+SNS-PX18B,0,Unavailable,,,,Insufficient history
